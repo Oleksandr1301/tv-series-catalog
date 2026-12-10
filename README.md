@@ -7,10 +7,11 @@ A responsive, Ukrainian-language TV series catalog for browsing and searching sh
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES%20modules-F7DF1E)
 ![Tailwind CSS 4](https://img.shields.io/badge/Tailwind%20CSS-4-06B6D4)
 ![GitHub Pages](https://img.shields.io/badge/Hosting-GitHub%20Pages-222222)
+[![Deployment status](https://github.com/Oleksandr1301/tv-series-catalog/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/Oleksandr1301/tv-series-catalog/actions/workflows/deploy.yml)
 
 ## Live Demo
 
-Expected GitHub Pages URL, pending the first verified deployment
+SeriesHub is live on GitHub Pages.
 
 [oleksandr1301.github.io/tv-series-catalog](https://oleksandr1301.github.io/tv-series-catalog/)
 
@@ -106,7 +107,7 @@ The deployment workflow runs ESLint and a fresh production build after installin
 
 ## AI-Assisted Development Workflow
 
-The project notes record the prompt, proposed plan, review feedback, follow-up changes, and browser checks for each of the four features. This documents how AI-assisted implementation was refined through review and verification.
+OpenAI Codex assisted with planning, implementation, and verification. The project notes record the prompt, proposed plan, review feedback, follow-up changes, and browser checks for each of the four features. This documents how AI-assisted implementation was refined through review and verification.
 
 ## Deployment
 
