@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
+  --color-paper: #f8f7f4;
+  --color-ink: #211c2d;
+  --color-muted: #625d6d;
+  --color-line: #e8e3ec;
+  --color-accent: #6540a4;
+  --color-accent-soft: #f0e8fa;
+}
+
+@layer base {
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+
+  #root {
+    @apply flex min-h-screen flex-col;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-accent;
+  }
+}
+
+@utility page-width {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-8 lg:px-10;
+}
+
+@utility series-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+  @apply gap-5 sm:gap-6;
+}
