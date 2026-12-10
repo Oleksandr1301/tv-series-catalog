@@ -13,7 +13,7 @@ export default function SeriesCard({ show, eagerPoster }) {
 
   return (
     <article
-      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-sm
+      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-sm
         transition-[transform,box-shadow] duration-300 hover:shadow-lg motion-safe:hover:-translate-y-1 motion-reduce:transition-none"
     >
       <div className="relative aspect-[2/3] overflow-hidden bg-accent-soft">
@@ -34,7 +34,7 @@ export default function SeriesCard({ show, eagerPoster }) {
         )}
 
         {rating !== null && (
-          <span className="absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 text-sm font-bold shadow-sm">
+          <span className="absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-surface px-2.5 py-1 text-sm font-bold shadow-sm">
             <Star size={13} className="fill-accent text-accent" aria-hidden="true" />
             <span className="sr-only">Рейтинг: </span>
             {formatRating.format(rating)}

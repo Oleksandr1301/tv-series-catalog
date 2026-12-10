@@ -35,7 +35,7 @@ export default function SeriesCatalog() {
             type="search"
             aria-label="Пошук за назвою серіалу"
             placeholder="Пошук за назвою серіалу"
-            className="w-full rounded-xl border border-line bg-white py-3 pl-12 pr-4 text-ink placeholder:text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="w-full rounded-xl border border-search-border bg-surface py-3 pl-12 pr-4 text-ink placeholder:text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
           />
@@ -52,13 +52,13 @@ export default function SeriesCatalog() {
         {isLoading && <SeriesSkeleton />}
 
         {status === 'error' && (
-          <div className="rounded-2xl border border-line bg-white p-8 text-center sm:p-12">
+          <div className="rounded-2xl border border-line bg-surface p-8 text-center sm:p-12">
             <CircleAlert className="mx-auto mb-4 text-accent" aria-hidden="true" />
             <h2 className="text-xl font-semibold">Не вдалося завантажити серіали</h2>
             <p className="mt-2 text-muted">Перевірте підключення та повторіть запит до TVmaze.</p>
             <button
               type="button"
-              className="mt-5 inline-flex cursor-pointer items-center gap-2 rounded-lg bg-accent px-4 py-2.5 font-semibold text-white transition-colors hover:bg-ink motion-reduce:transition-none"
+              className="mt-5 inline-flex cursor-pointer items-center gap-2 rounded-lg bg-accent px-4 py-2.5 font-semibold text-on-accent transition-colors hover:bg-ink hover:text-on-ink motion-reduce:transition-none"
               onClick={retry}
             >
               <RotateCw size={16} aria-hidden="true" />
@@ -70,7 +70,7 @@ export default function SeriesCatalog() {
         {status === 'success' && (matchingShows.length ? (
           <SeriesGrid shows={matchingShows} />
         ) : (
-          <div className="rounded-2xl border border-line bg-white p-10 text-center">
+          <div className="rounded-2xl border border-line bg-surface p-10 text-center">
             <Clapperboard className="mx-auto mb-4 text-accent" aria-hidden="true" />
             <h2 className="text-xl font-semibold">{emptyMessage}</h2>
           </div>

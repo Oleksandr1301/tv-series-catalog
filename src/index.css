@@ -6,8 +6,30 @@
   --color-ink: #211c2d;
   --color-muted: #625d6d;
   --color-line: #e8e3ec;
+  --color-search-border: #8c8298;
   --color-accent: #6540a4;
   --color-accent-soft: #f0e8fa;
+  --color-surface: #fff;
+  --color-on-ink: #fff;
+  --color-on-accent: #fff;
+}
+
+:root {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: #14111c;
+  --color-ink: #f2edf8;
+  --color-muted: #bfb5ce;
+  --color-line: #3e344d;
+  --color-search-border: #776786;
+  --color-accent: #c6a3ff;
+  --color-accent-soft: #352548;
+  --color-surface: #211a2c;
+  --color-on-ink: #211a2c;
+  --color-on-accent: #211a2c;
 }
 
 @layer base {
