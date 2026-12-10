@@ -1,12 +1,14 @@
 import { useState } from 'react'
 import { CircleAlert, Clapperboard, RotateCw, Search } from 'lucide-react'
 import { useShows } from '../hooks/useShows.js'
+import SeriesDetailsModal from './SeriesDetailsModal.jsx'
 import SeriesGrid from './SeriesGrid.jsx'
 import SeriesSkeleton from './SeriesSkeleton.jsx'
 
 export default function SeriesCatalog() {
   const { status, shows, retry } = useShows()
   const [query, setQuery] = useState('')
+  const [selection, setSelection] = useState(null)
   const isLoading = status === 'loading'
   const normalizedQuery = query.trim().toLowerCase()
   const matchingShows = normalizedQuery
@@ -68,7 +70,7 @@ export default function SeriesCatalog() {
         )}
 
         {status === 'success' && (matchingShows.length ? (
-          <SeriesGrid shows={matchingShows} />
+          <SeriesGrid shows={matchingShows} onSelect={(show, trigger) => setSelection({ show, trigger })} />
         ) : (
           <div className="rounded-2xl border border-line bg-surface p-10 text-center">
             <Clapperboard className="mx-auto mb-4 text-accent" aria-hidden="true" />
@@ -76,6 +78,13 @@ export default function SeriesCatalog() {
           </div>
         ))}
       </div>
+      {selection && (
+        <SeriesDetailsModal
+          show={selection.show}
+          trigger={selection.trigger}
+          onDismiss={() => setSelection(null)}
+        />
+      )}
     </section>
   )
 }

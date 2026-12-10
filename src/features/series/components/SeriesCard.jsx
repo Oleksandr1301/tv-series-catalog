@@ -6,14 +6,14 @@ const formatRating = new Intl.NumberFormat('uk-UA', {
   maximumFractionDigits: 1,
 })
 
-export default function SeriesCard({ show, eagerPoster }) {
+export default function SeriesCard({ show, eagerPoster, onSelect }) {
   const { title, posterUrl, rating, genres, year } = show
   const [failedPoster, setFailedPoster] = useState(null)
   const hasPoster = posterUrl && failedPoster !== posterUrl
 
   return (
     <article
-      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-sm
+      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-sm
         transition-[transform,box-shadow] duration-300 hover:shadow-lg motion-safe:hover:-translate-y-1 motion-reduce:transition-none"
     >
       <div className="relative aspect-[2/3] overflow-hidden bg-accent-soft">
@@ -44,7 +44,17 @@ export default function SeriesCard({ show, eagerPoster }) {
       </div>
 
       <div className="flex flex-1 flex-col gap-2 p-4">
-        <h2 className="text-lg leading-tight font-bold wrap-anywhere">{title}</h2>
+        <h2 className="text-lg leading-tight font-bold wrap-anywhere">
+          <button
+            type="button"
+            aria-haspopup="dialog"
+            className="cursor-pointer text-left after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none
+              focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-accent"
+            onClick={(event) => onSelect(show, event.currentTarget)}
+          >
+            {title}
+          </button>
+        </h2>
         <p className="text-sm text-muted">
           {year ?? 'Рік невідомий'}
           {rating === null && ' · Без оцінки'}

@@ -55,3 +55,7 @@
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
   @apply gap-5 sm:gap-6;
 }
+
+html:has(dialog:modal) {
+  overflow: hidden;
+}
