@@ -2,10 +2,37 @@
 
 @theme {
   --color-paper: #f8f7f3;
+  --color-surface: #fff;
   --color-ink: #211f29;
   --color-muted: #625c6e;
   --color-line: #e6e0df;
+  --color-search-line: #88818f;
   --color-accent: #632a49;
   --color-accent-soft: #f4e5ed;
+  --color-error-line: #fecdd3;
+  --color-error-surface: #fff1f2;
+  --color-error-ink: #881337;
   --font-display: Georgia, "Times New Roman", serif;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    background-color: var(--color-paper);
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --color-paper: #1b1820;
+    --color-surface: #26222d;
+    --color-ink: #f5eff7;
+    --color-muted: #c4bacd;
+    --color-line: #514758;
+    --color-search-line: #82768c;
+    --color-accent: #f0b4d4;
+    --color-accent-soft: #402c3b;
+    --color-error-line: #87405b;
+    --color-error-surface: #492535;
+    --color-error-ink: #ffdce5;
+  }
 }

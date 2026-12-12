@@ -36,7 +36,7 @@ function ShowCard({ show, index }) {
   const rating = show.rating?.average
 
   return (
-    <article className="h-full overflow-hidden rounded-2xl border border-line bg-white shadow-sm">
+    <article className="h-full overflow-hidden rounded-2xl border border-line bg-surface shadow-sm">
       <div className="aspect-2/3 bg-accent-soft">
         {typeof posterUrl === 'string' && posterUrl && !posterFailed ? (
           <img
@@ -78,8 +78,23 @@ function ShowCard({ show, index }) {
 export default function App() {
   const [result, setResult] = useState({ status: 'loading' })
   const [search, setSearch] = useState('')
+  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme)
+  const isDarkTheme = theme === 'dark'
   const query = search.trim().toLowerCase()
   const matchingShows = result.shows?.filter((show) => show.name.toLowerCase().includes(query)) ?? []
+
+  function toggleTheme() {
+    const nextTheme = isDarkTheme ? 'light' : 'dark'
+
+    document.documentElement.dataset.theme = nextTheme
+    setTheme(nextTheme)
+
+    try {
+      window.localStorage.setItem('catalog-theme', nextTheme)
+    } catch {
+      // The theme still applies for the current page.
+    }
+  }
 
   useEffect(() => {
     const controller = new AbortController()
@@ -110,23 +125,32 @@ export default function App() {
           <h1 className="font-display text-4xl leading-none font-bold tracking-tight sm:text-6xl">
             Каталог серіалів
           </h1>
-          <a
-            href="https://www.tvmaze.com/"
-            className="rounded-sm text-sm text-muted underline decoration-line decoration-2 underline-offset-4 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-          >
-            Дані TVmaze
-          </a>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <a
+              href="https://www.tvmaze.com/"
+              className="rounded-sm text-sm text-muted underline decoration-line decoration-2 underline-offset-4 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+            >
+              Дані TVmaze
+            </a>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className={`min-h-11 cursor-pointer rounded-full border px-4 py-2 text-sm font-semibold hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${isDarkTheme ? 'border-accent bg-accent-soft text-accent' : 'border-line bg-surface text-ink'}`}
+            >
+              {isDarkTheme ? 'Світла тема' : 'Темна тема'}
+            </button>
+          </div>
         </header>
 
         {result.status === 'loading' && (
-          <p role="status" className="flex items-center gap-3 rounded-2xl border border-line bg-white p-6 text-muted">
+          <p role="status" className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-6 text-muted">
             <span aria-hidden="true" className="size-5 rounded-full border-2 border-accent/30 border-t-accent motion-safe:animate-spin" />
             Завантаження серіалів…
           </p>
         )}
 
         {result.status === 'error' && (
-          <p role="alert" className="rounded-2xl border border-rose-200 bg-rose-50 p-6 font-medium text-rose-900">
+          <p role="alert" className="rounded-2xl border border-error-line bg-error-surface p-6 font-medium text-error-ink">
             Не вдалося завантажити серіали
           </p>
         )}
@@ -142,13 +166,13 @@ export default function App() {
                 type="search"
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
-                className="w-full rounded-xl border border-line bg-white px-4 py-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="w-full rounded-xl border border-search-line bg-surface px-4 py-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               />
             </div>
 
             <div role="status">
               {matchingShows.length === 0 && (
-                <p className="rounded-2xl border border-line bg-white p-6 text-muted">Серіалів не знайдено</p>
+                <p className="rounded-2xl border border-line bg-surface p-6 text-muted">Серіалів не знайдено</p>
               )}
             </div>
 

@@ -1,8 +1,17 @@
 <!doctype html>
-<html lang="uk">
+<html lang="uk" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      try {
+        if (localStorage.getItem('catalog-theme') === 'dark') {
+          document.documentElement.dataset.theme = 'dark'
+        }
+      } catch {
+        // Keep the default theme if storage is unavailable.
+      }
+    </script>
     <link rel="icon" href="data:," />
     <title>Каталог серіалів</title>
   </head>
