@@ -77,6 +77,9 @@ function ShowCard({ show, index }) {
 
 export default function App() {
   const [result, setResult] = useState({ status: 'loading' })
+  const [search, setSearch] = useState('')
+  const query = search.trim().toLowerCase()
+  const matchingShows = result.shows?.filter((show) => show.name.toLowerCase().includes(query)) ?? []
 
   useEffect(() => {
     const controller = new AbortController()
@@ -129,15 +132,34 @@ export default function App() {
         )}
 
         {result.status === 'ready' && (
-          result.shows.length ? (
-            <ul role="list" className="grid grid-cols-1 gap-4 min-[340px]:grid-cols-2 sm:gap-6 md:grid-cols-3 lg:grid-cols-4">
-              {result.shows.map((show, index) => (
-                <li key={show.id}><ShowCard show={show} index={index} /></li>
-              ))}
-            </ul>
-          ) : (
-            <p className="rounded-2xl border border-line bg-white p-6 text-muted">Серіалів не знайдено</p>
-          )
+          <>
+            <div className="mb-6 max-w-md">
+              <label htmlFor="show-search" className="mb-2 block text-sm font-semibold">
+                Пошук за назвою серіалу
+              </label>
+              <input
+                id="show-search"
+                type="search"
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+                className="w-full rounded-xl border border-line bg-white px-4 py-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              />
+            </div>
+
+            <div role="status">
+              {matchingShows.length === 0 && (
+                <p className="rounded-2xl border border-line bg-white p-6 text-muted">Серіалів не знайдено</p>
+              )}
+            </div>
+
+            {matchingShows.length > 0 && (
+              <ul role="list" className="grid grid-cols-1 gap-4 min-[340px]:grid-cols-2 sm:gap-6 md:grid-cols-3 lg:grid-cols-4">
+                {matchingShows.map((show, index) => (
+                  <li key={show.id}><ShowCard show={show} index={index} /></li>
+                ))}
+              </ul>
+            )}
+          </>
         )}
       </main>
     </div>
